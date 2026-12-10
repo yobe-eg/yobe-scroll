@@ -166,7 +166,7 @@ footer a{color:var(--gold2);text-decoration:none}
       <div class="kicker rv">WOMEN'S FASHION HOUSE · ALEXANDRIA</div>
       <h1 class="rv">يوبي<span class="lat">YOBE</span></h1>
       <p class="line rv">لبسك بيحكي عنك. تشكيلة جديدة كل أسبوع، وقطع مختارة بعناية.</p>
-      <a class="cta rv" href="https://yobe-eg.github.io/shop/">تسوقي دلوقتي</a>
+      <button class="cta rv" type="button" data-open="collection">شوفي الكولكشن</button>
     </div>
   </section>
 
@@ -175,21 +175,10 @@ footer a{color:var(--gold2);text-decoration:none}
     <div class="veil side"></div>
     <div class="content">
       <div class="kicker rv">01 — THE COLLECTION</div>
-      <h2 class="rv">الكولكشن</h2>
-      <p class="line rv">إحدى عشر قسم، وكل قسم فيه ست قطع مختارة.</p>
-      <div class="chips rv">
-        <span class="chip">جواكت<b>6</b></span>
-        <span class="chip">شوزات<b>6</b></span>
-        <span class="chip">بناطيل<b>6</b></span>
-        <span class="chip">ترنجات<b>6</b></span>
-        <span class="chip">بلوفر<b>6</b></span>
-        <span class="chip">سويتشرتات<b>6</b></span>
-        <span class="chip">جينز<b>6</b></span>
-        <span class="chip">باديهات<b>6</b></span>
-        <span class="chip">شيميزات<b>6</b></span>
-        <span class="chip">شنط<b>6</b></span>
-        <span class="chip">بلوزات<b>6</b></span>
-      </div>
+      <h2 class="rv">كولكشن الشتاء 2026</h2>
+      <p class="line rv">١١ قسم، وكل قسم فيه ٦ قطع. دوسي على أي قسم تشوفي قطعه وكودها وسعرها.</p>
+      <div class="chips rv" id="catChips"></div>
+      <button class="cta rv" type="button" data-open="collection">افتحي الكولكشن</button>
     </div>
   </section>
 
@@ -208,20 +197,21 @@ footer a{color:var(--gold2);text-decoration:none}
     </div>
   </section>
 
-  <section id="lookbook">
-    <div class="media" data-media="lookbook"><img class="kb" src="media/raw-13-pjn3509.jpg" alt="لوك بوك يوبي"></div>
-    <div class="veil"></div>
+  <section id="lookbook" class="flat">
+    <div class="veil flatveil"></div>
     <div class="content">
       <div class="kicker rv">03 — LOOK BOOK</div>
       <h2 class="rv">اللوك بوك</h2>
-      <p class="line rv">لقطات من المحل — القطع زي ما هي على الاستاند.</p>
-      <div class="strip rv">
-        <img src="media/look-puffer1.webp" alt="لوك">
-        <img src="media/look-pants1.webp" alt="لوك">
-        <img src="media/look-sweat1.webp" alt="لوك">
-        <img src="media/look-shirt1.webp" alt="لوك">
-        <img src="media/look-track1.webp" alt="لوك">
-        <img src="media/look-shoe1.webp" alt="لوك">
+      <p class="line rv">لقطات من المحل. دوسي على أي صورة تكبر.</p>
+      <div class="strip rv" id="lookStrip">
+        <img src="media/look-puffer1.webp" alt="لوك" data-lb>
+        <img src="media/look-pants1.webp" alt="لوك" data-lb>
+        <img src="media/look-sweat1.webp" alt="لوك" data-lb>
+        <img src="media/look-shirt1.webp" alt="لوك" data-lb>
+        <img src="media/look-track1.webp" alt="لوك" data-lb>
+        <img src="media/look-shoe1.webp" alt="لوك" data-lb>
+        <img src="media/look-puffer2.webp" alt="لوك" data-lb>
+        <img src="media/look-track2.webp" alt="لوك" data-lb>
       </div>
     </div>
   </section>
@@ -231,9 +221,14 @@ footer a{color:var(--gold2);text-decoration:none}
     <div class="veil side"></div>
     <div class="content">
       <div class="kicker rv">04 — SIZE &amp; FIT</div>
-      <h2 class="rv">المقاسات</h2>
-      <p class="line rv">مش عارفة مقاسك؟ على الموقع فيه مساعد مقاسات بالطول والوزن، وفيه حجز مقاس على كل قطعة.</p>
-      <a class="cta rv" href="https://yobe-eg.github.io/shop/">جربي مساعد المقاسات</a>
+      <h2 class="rv">مساعد المقاسات</h2>
+      <p class="line rv">اكتبي طولك ووزنك، ونقولك المقاس المناسب. النتيجة تقديرية، وأكديها معانا على واتساب.</p>
+      <div class="sizer rv">
+        <div class="fld"><label>الطول (سم)</label><input id="hIn" type="number" inputmode="numeric" placeholder="165"></div>
+        <div class="fld"><label>الوزن (كجم)</label><input id="wIn" type="number" inputmode="numeric" placeholder="60"></div>
+        <button class="cta" type="button" id="sizeBtn">قولي مقاسي</button>
+      </div>
+      <div class="sizeres" id="sizeRes" aria-live="polite"></div>
     </div>
   </section>
 
@@ -248,7 +243,6 @@ footer a{color:var(--gold2);text-decoration:none}
         <a class="cbtn wa" href="https://wa.me/201112558000" target="_blank" rel="noopener">واتساب الطلبات</a>
         <a class="cbtn" href="tel:01037667853">اتصال 01037667853</a>
         <a class="cbtn" href="https://maps.app.goo.gl/wiX6rsEVS26fYGsi8" target="_blank" rel="noopener">مكان المحل</a>
-        <a class="cbtn" href="https://yobe-eg.github.io/shop/">الموقع الكامل</a>
       </div>
       <footer>
         يوبي — بيت الموضة الحريمي · الإسكندرية<br>
@@ -346,6 +340,299 @@ footer a{color:var(--gold2);text-decoration:none}
   document.addEventListener('keydown',function(e){
     if((e.ctrlKey||e.metaKey)&&['c','u','s','p'].indexOf(e.key.toLowerCase())>-1){ e.preventDefault(); }
   });
+})();
+</script>
+
+<style>
+section.flat{background:#120a0c}
+.flatveil{background:radial-gradient(90% 70% at 50% 20%, rgba(74,17,25,.35) 0%, rgba(13,7,9,.96) 75%)}
+.strip img{cursor:pointer}
+.sizer{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:22px}
+.sizer .fld{display:flex;flex-direction:column;gap:6px}
+.sizer label{font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:700}
+.sizer input{width:130px;padding:12px;background:rgba(244,239,230,.06);border:1px solid rgba(244,239,230,.22);
+  border-radius:2px;color:var(--ivory);font-family:Cairo,sans-serif;font-size:15px;outline:none}
+.sizer input:focus{border-color:var(--gold)}
+.sizer .cta{margin-top:0;padding:13px 24px;cursor:pointer;background:none;font-family:Cairo,sans-serif}
+.sizeres{margin-top:16px;font-size:16px;font-weight:700;color:var(--gold2);min-height:24px}
+.sizeres small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:6px}
+
+/* overlays */
+.ov,.lb{position:fixed;inset:0;display:none;z-index:60}
+.ov{background:rgba(9,5,6,.94);backdrop-filter:blur(12px);overflow-y:auto}
+.ov.on,.lb.on{display:block}
+.lb{background:rgba(0,0,0,.93);z-index:70;padding:16px}
+.lb.on{display:flex;align-items:center;justify-content:center}
+.ovbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px clamp(14px,4vw,26px);background:rgba(9,5,6,.94);border-bottom:1px solid rgba(244,239,230,.12)}
+.ovbar h3{font-size:16px;font-weight:800}
+.ovbar .sub{font-size:11px;color:var(--muted);letter-spacing:.14em;margin-top:3px}
+.xbtn{border:1px solid rgba(244,239,230,.28);background:none;color:var(--ivory);min-width:40px;height:40px;
+  border-radius:50%;font-size:16px;cursor:pointer;font-family:Cairo,sans-serif}
+.ovwrap{max-width:1120px;margin:0 auto;padding:18px clamp(14px,4vw,26px) 60px}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.ocard{background:#170c0e;border:1px solid rgba(244,239,230,.1);border-radius:6px;overflow:hidden;
+  cursor:pointer;text-align:right;color:var(--ivory);font-family:Cairo,sans-serif;padding:0}
+.ocard img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.ocard .m{padding:9px 10px 11px}
+.ocard .nm{font-size:12.5px;line-height:1.5;min-height:36px}
+.ocard .pr{color:var(--gold2);font-weight:800;font-size:12.5px;margin-top:5px}
+.ocard.sold{opacity:.5}
+.ocard.sold .pr{color:#b9a99f}
+.detail{display:flex;gap:22px;flex-wrap:wrap}
+.detail .pic{flex:0 0 min(360px,100%)}
+.detail .pic img{width:100%;border-radius:6px;display:block}
+.detail .info{flex:1;min-width:240px}
+.detail h4{font-size:22px;font-weight:800;line-height:1.4}
+.kv{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid rgba(244,239,230,.1);font-size:14px}
+.kv b{color:var(--gold);min-width:92px;font-size:11px;letter-spacing:.16em;font-weight:700;padding-top:3px}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;padding:14px 26px;
+  background:#1f7a3f;color:#fff;text-decoration:none;font-weight:800;font-size:15px;border-radius:4px}
+.lb img{max-width:100%;max-height:86vh;border-radius:4px}
+.lb .xbtn{position:absolute;top:14px;left:14px;background:rgba(9,5,6,.7)}
+@media(max-width:720px){
+  .ovwrap{padding:14px 14px 90px}
+  .ogrid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .detail{gap:14px}
+  .detail .pic{flex:1 1 100%}
+  .sizer{flex-direction:column;align-items:stretch;gap:10px}
+  .sizer .fld{width:100%}
+  .sizer input{width:100%;min-height:48px}
+  .sizer .cta{width:100%;min-height:50px}
+  .wa{width:100%;min-height:50px}
+}
+</style>
+
+<div class="ov" id="ov">
+  <div class="ovbar">
+    <div><h3 id="ovTitle">الكولكشن</h3><div class="sub" id="ovSub">كولكشن الشتاء 2026</div></div>
+    <button class="xbtn" type="button" id="ovClose" aria-label="قفل">✕</button>
+  </div>
+  <div class="ovwrap" id="ovBody"></div>
+</div>
+<div class="lb" id="lb"><button class="xbtn" type="button" id="lbClose" aria-label="قفل">✕</button><img id="lbImg" alt=""></div>
+
+<script>
+(function(){
+  var DATA={"cats": ["شوزات", "بناطيل", "ترنجات", "بلوفر", "سويتشرتات", "شيميزات"], "items": [{"c": "شوزات", "n": "شوز رقبه طويله كعب 5 cm", "code": "152", "price": "1500", "img": "media/p-pmxc0g92z.webp", "sold": false}, {"c": "شوزات", "n": "half brada جلد طبيعي", "code": "128", "price": "1300", "img": "media/p-pmxc0nt7l.webp", "sold": false}, {"c": "شوزات", "n": "half اسود رقبة بتتفك", "code": "142", "price": "1400", "img": "media/p-pmxc0rvj8.webp", "sold": false}, {"c": "شوزات", "n": "ugs شامواه فرو", "code": "658", "price": "800", "img": "media/p-pmxc0u1z6.webp", "sold": false}, {"c": "بناطيل", "n": "بنطلون بخطوط طولية", "code": "6556", "price": "850", "img": "media/p-pnt1.webp", "sold": false}, {"c": "بناطيل", "n": "بنطلون بحزام", "code": "2017", "price": "1100", "img": "media/p-pnt2.webp", "sold": false}, {"c": "بناطيل", "n": "جينز ممزق", "code": "4207", "price": "650", "img": "media/p-pnt3.webp", "sold": false}, {"c": "بناطيل", "n": "بنطلون بحزام كاروهات", "code": "3000", "price": "500", "img": "media/p-pnt4.webp", "sold": false}, {"c": "بناطيل", "n": "بنطلون كارجو", "code": "2170", "price": "950", "img": "media/p-pnt5.webp", "sold": false}, {"c": "بناطيل", "n": "بنطلون برباط عالي", "code": "18700", "price": "900", "img": "media/p-pnt6.webp", "sold": false}, {"c": "بناطيل", "n": "بنطلون سويت واسع", "code": "2519", "price": "700", "img": "media/p-pnt7.webp", "sold": false}, {"c": "بناطيل", "n": "بنطلون واسع بحزام", "code": "8601", "price": "950", "img": "media/p-psw8601.webp", "sold": false}, {"c": "بناطيل", "n": "بنطلون واسع بمطاط ورباط", "code": "11170", "price": "900", "img": "media/p-psw1117.webp", "sold": false}, {"c": "بناطيل", "n": "بنطلون كلاسيك بخصر عالي", "code": "160", "price": "550", "img": "media/p-psw7500p.webp", "sold": false}, {"c": "ترنجات", "n": "ترنج بروكلين", "code": "8163", "price": "1700", "img": "media/p-ptrk8163.webp", "sold": false}, {"c": "ترنجات", "n": "ترنج بخطوط بيضاء", "code": "9712", "price": "1900", "img": "media/p-ptrk9712.webp", "sold": false}, {"c": "ترنجات", "n": "ترنج تطريز", "code": "2114", "price": "2100", "img": "media/p-ptrk2114.webp", "sold": false}, {"c": "ترنجات", "n": "ترنج POODLE STUDIO", "code": "2019", "price": "2100", "img": "media/p-ptrk2019.webp", "sold": false}, {"c": "ترنجات", "n": "ترنج HERE WE GO جينز قطن", "code": "2103", "price": "2100", "img": "media/p-ptrk2103.webp", "sold": false}, {"c": "ترنجات", "n": "ترنج جاكيت سوستة", "code": "9324", "price": "1600", "img": "media/p-ptrk9324.webp", "sold": false}, {"c": "ترنجات", "n": "ترنج HOLLYWOOD HILLS", "code": "1122", "price": "1500", "img": "media/p-ptrk1122.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر مقلم", "code": "7777", "price": "950", "img": "media/p-psw7777.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر قصير", "code": "4323", "price": "980", "img": "media/p-psw4323.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر أكمام واسعة", "code": "9827", "price": "950", "img": "media/p-psw9827.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر بقلوب", "code": "1018", "price": "650", "img": "media/p-psw1018.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر بأزرار لؤلؤ", "code": "6004", "price": "980", "img": "media/p-psw6004.webp", "sold": false}, {"c": "بلوفر", "n": "بلوزة بسوستة", "code": "2057", "price": "600", "img": "media/p-psw2057.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر V بثلاث أزرار", "code": "340", "price": "750", "img": "media/p-psw340.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر كت", "code": "8590", "price": "650", "img": "media/p-psw8590.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر", "code": "5454", "price": "950", "img": "media/p-psw5454.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر V لياقة مطرزة باللولي", "code": "3070", "price": "950", "img": "media/p-psw3070.webp", "sold": false}, {"c": "بلوفر", "n": "توب بربطة وفتحة رقبة", "code": "2603", "price": "500", "img": "media/p-psw2603.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر هايكول مضلع", "code": "1180", "price": "450", "img": "media/p-psw1180.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر توينز بظهر مفتوح", "code": "9549", "price": "700", "img": "media/p-psw9549.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر شولدر بطبقة V", "code": "2020", "price": "750", "img": "media/p-psw2020.webp", "sold": false}, {"c": "بلوفر", "n": "كارديجان لياقة وأكمام مكشكشة", "code": "1500", "price": "980", "img": "media/p-psw1500.webp", "sold": false}, {"c": "بلوفر", "n": "توب بكسرات وفيونكة", "code": "1103", "price": "750", "img": "media/p-psw1103.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر لياقة مضلع", "code": "10250", "price": "800", "img": "media/p-psw10250.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر بغطاء رأس", "code": "5902", "price": "1100", "img": "media/p-psw5902.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر سادة برقبة دائرية", "code": "8060", "price": "600", "img": "media/p-psw8060.webp", "sold": false}, {"c": "بلوفر", "n": "كارديجان بجيبين", "code": "3180", "price": "950", "img": "media/p-psw3180.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر بأطراف مكشكشة", "code": "1113", "price": "980", "img": "media/p-psw-lace.webp", "sold": false}, {"c": "بلوفر", "n": "بلوفر", "code": "9800", "price": "1170", "img": "media/p-pmxfx4y42.webp", "sold": false}, {"c": "سويتشرتات", "n": "جديد سويتشيرت", "code": "2059", "price": "1200", "img": "media/p-psw2059.webp", "sold": false}, {"c": "سويتشرتات", "n": "جديد سويتشيرت بغطاء رأس وتطريز صغير", "code": "9509", "price": "950", "img": "media/p-psw9509.webp", "sold": false}, {"c": "سويتشرتات", "n": "سويتشيرت بغطاء رأس وسوستة", "code": "2079", "price": "1200", "img": "media/p-psw2079.webp", "sold": false}, {"c": "سويتشرتات", "n": "سويتشيرت بغطاء رأس وتطريز ملوّن", "code": "5608", "price": "1150", "img": "media/p-psw5608.webp", "sold": false}, {"c": "سويتشرتات", "n": "كابوتشو بقطعة كتف بسوستة وتطريز", "code": "7738", "price": "850", "img": "media/p-psw7738.webp", "sold": false}, {"c": "سويتشرتات", "n": "سويتشيرت بكتابة على الصدر", "code": "846", "price": "850", "img": "media/p-psw846.webp", "sold": false}, {"c": "سويتشرتات", "n": "سويتشيرت قصير بأكمام واسعة", "code": "2169", "price": "950", "img": "media/p-psw2169.webp", "sold": false}, {"c": "سويتشرتات", "n": "كابوتشو بكتابة على الصدر", "code": "4509", "price": "900", "img": "media/p-psw4509.webp", "sold": false}, {"c": "سويتشرتات", "n": "كابوتشو سادة بسوستة كاملة", "code": "11102", "price": "860", "img": "media/p-psw11102a.webp", "sold": false}, {"c": "سويتشرتات", "n": "كابوتشو بسوستة كاملة", "code": "31102", "price": "860", "img": "media/p-psw11102b.webp", "sold": false}, {"c": "سويتشرتات", "n": "سويتشيرت بغطاء رأس وطبعة أمامية كبيرة", "code": "9533", "price": "900", "img": "media/p-psw9533.webp", "sold": false}, {"c": "سويتشرتات", "n": "سويتشيرت بغطاء رأس ولوجو", "code": "4527", "price": "950", "img": "media/p-psw4527.webp", "sold": false}, {"c": "سويتشرتات", "n": "سويتشيرت بغطاء رأس", "code": "5604", "price": "980", "img": "media/p-psw5604.webp", "sold": false}, {"c": "سويتشرتات", "n": "سويتشيرت بنصف سوستة", "code": "9507", "price": "900", "img": "media/p-psw9507.webp", "sold": false}, {"c": "سويتشرتات", "n": "سويتشيرت بغطاء رأس بطبعة أمامية وخلفية", "code": "1107", "price": "850", "img": "media/p-pswmw.webp", "sold": false}, {"c": "سويتشرتات", "n": "سويتشيرت nyc", "code": "602", "price": "980", "img": "media/p-pswnyc.webp", "sold": false}, {"c": "سويتشرتات", "n": "جاكيت بسوستة كاملة ولياقة واقفة وخطوط على الكتف", "code": "1109", "price": "800", "img": "media/p-pjn1109.webp", "sold": false}, {"c": "شيميزات", "n": "شميز كاروهات بني بقصة واسعة", "code": "3012", "price": "850", "img": "media/p-pswsh01.webp", "sold": false}, {"c": "شيميزات", "n": "شميز مخطّط رمادي بقصة واسعة", "code": "7001", "price": "700", "img": "media/p-pswsh03.webp", "sold": false}, {"c": "شيميزات", "n": "شميز دنيم رمادي غامق", "code": "12019", "price": "980", "img": "media/p-pswsh05.webp", "sold": false}]};
+  var WA="201112558000";
+  var CATS=["جواكت","شوزات","بناطيل","ترنجات","بلوفر","سويتشرتات","جينز","باديهات","شيميزات","شنط","بلوزات"];
+
+  var chips=document.getElementById('catChips');
+  CATS.forEach(function(c){
+    var b=document.createElement('button');
+    b.type='button'; b.className='chip'; b.innerHTML=c+'<b>6</b>';
+    b.addEventListener('click',function(){ openCat(c); });
+    chips.appendChild(b);
+  });
+
+  // warm the first images so the grid opens with pictures, not empty cards
+  setTimeout(function(){ DATA.items.slice(0,30).forEach(function(it){ var im=new Image(); im.src=it.img; }); },1200);
+
+  var ov=document.getElementById('ov'), ovBody=document.getElementById('ovBody'),
+      ovTitle=document.getElementById('ovTitle'), ovSub=document.getElementById('ovSub');
+
+  function waLink(txt){
+    return 'https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+  }
+  function show(){ ov.classList.add('on'); ov.scrollTop=0; document.body.style.overflow='hidden'; }
+  function hide(){ ov.classList.remove('on'); document.body.style.overflow=''; }
+
+  function openAll(){
+    ovTitle.textContent='كولكشن الشتاء 2026';
+    ovSub.textContent='كل القطع ('+DATA.items.length+')';
+    var wrap=document.createElement('div'); wrap.className='ogrid';
+    DATA.items.forEach(function(it){ wrap.appendChild(card(it)); });
+    ovBody.innerHTML=''; ovBody.appendChild(wrap); show();
+  }
+  function openCat(cat){
+    var items=DATA.items.filter(function(i){ return i.c===cat; });
+    ovTitle.textContent=cat;
+    ovSub.textContent='كولكشن الشتاء 2026 · '+items.length+' قطع';
+    if(!items.length){
+      ovBody.innerHTML='<p class="line">قسم '+cat+' لسه بيتجهّز. ابعتي لنا على واتساب ونبعتلك المتاح منه.</p>'+
+        '<a class="wa" href="'+waLink('عايزة أعرف المتاح في قسم '+cat)+'" target="_blank" rel="noopener">اسألي على واتساب</a>';
+      show(); return;
+    }
+    var wrap=document.createElement('div'); wrap.className='ogrid';
+    items.forEach(function(it){ wrap.appendChild(card(it)); });
+    ovBody.innerHTML=''; ovBody.appendChild(wrap); show();
+  }
+  function card(it){
+    var b=document.createElement('button');
+    b.type='button'; b.className='ocard'+(it.sold?' sold':'');
+    var price=it.price? (it.price+' جنيه') : 'السعر على واتساب';
+    b.innerHTML='<img src="'+it.img+'" alt="'+it.n+'">'+
+      '<div class="m"><div class="nm">'+it.n+'</div><div class="pr">'+(it.sold?'خلص':price)+'</div></div>';
+    b.addEventListener('click',function(){ openPiece(it); });
+    return b;
+  }
+  function openPiece(it){
+    ovTitle.textContent=it.n;
+    ovSub.textContent=it.c+' · كولكشن الشتاء 2026';
+    var price=it.price? (it.price+' جنيه') : 'يتأكد على واتساب';
+    var d=document.createElement('div'); d.className='detail';
+    d.innerHTML='<div class="pic"><div class="stage" id="stage"><div class="stack">'+
+        '<div class="lay shadow"><img src="'+it.img+'" alt=""></div>'+
+        '<div class="lay base"><img src="'+it.img+'" alt="'+it.n+'"></div>'+
+        '<div class="lay vig"></div>'+
+        '<div class="lay gloss"></div></div>'+
+        '<div class="stagetip">اسحبي القطعة بصباعك أو بالماوس تلف</div></div>'+
+        '<button class="gyrobtn" type="button">حرّكي الموبايل</button></div>'+
+      '<div class="info"><h4>'+it.n+'</h4>'+
+      '<div class="kv"><b>القسم</b><span>'+it.c+'</span></div>'+
+      '<div class="kv"><b>الكود</b><span>'+(it.code||'من واتساب')+'</span></div>'+
+      '<div class="kv"><b>السعر</b><span>'+price+'</span></div>'+
+      '<div class="kv"><b>المقاسات</b><span>'+(it.sold?'خلصت':'متاحة — تظبيط المقاس على واتساب')+'</span></div>'+
+      '<a class="wa" target="_blank" rel="noopener" href="'+waLink('عايزة أطلب: '+it.n+(it.code?' — كود '+it.code:'')+' ('+it.c+')')+'">اطلبي على واتساب</a>'+
+      '<div><button class="cta" type="button" id="backGrid" style="cursor:pointer;background:none;font-family:Cairo,sans-serif">رجوع للقسم</button></div>'+
+      '</div>';
+    ovBody.innerHTML=''; ovBody.appendChild(d); ov.scrollTop=0;
+    window.__initStack(document.getElementById('stage'));
+    document.getElementById('backGrid').addEventListener('click',function(){ openCat(it.c); });
+  }
+
+  document.querySelectorAll('[data-open="collection"]').forEach(function(el){
+    el.addEventListener('click',function(){ openAll(); });
+  });
+  document.getElementById('ovClose').addEventListener('click',hide);
+  ov.addEventListener('click',function(e){ if(e.target===ov) hide(); });
+
+  // lookbook lightbox
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg');
+  document.querySelectorAll('[data-lb]').forEach(function(img){
+    img.addEventListener('click',function(){ lbImg.src=img.src; lb.classList.add('on'); document.body.style.overflow='hidden'; });
+  });
+  document.getElementById('lbClose').addEventListener('click',function(){ lb.classList.remove('on'); document.body.style.overflow=''; });
+  lb.addEventListener('click',function(e){ if(e.target===lb){ lb.classList.remove('on'); document.body.style.overflow=''; } });
+
+  // size helper (approximate, in-page)
+  document.getElementById('sizeBtn').addEventListener('click',function(){
+    var h=parseFloat(document.getElementById('hIn').value), w=parseFloat(document.getElementById('wIn').value);
+    var out=document.getElementById('sizeRes');
+    if(!h||!w||h<120||h>210||w<30||w>160){
+      out.innerHTML='اكتبي الطول والوزن بالأرقام (الطول سم والوزن كجم).'; return;
+    }
+    var idx = w<50?0 : w<60?1 : w<72?2 : w<85?3 : 4;
+    if(h>=172) idx=Math.min(4,idx+1);
+    if(h<156) idx=Math.max(0,idx-1);
+    var sizes=['S','M','L','XL','XXL'];
+    out.innerHTML='مقاسك المقترح: '+sizes[idx]+
+      '<small>تقدير مبدئي على الطول والوزن. أكدي المقاس النهائي على واتساب قبل الطلب.</small>'+
+      '<div><a class="wa" target="_blank" rel="noopener" href="'+waLink('عايزة أتأكد من المقاس: طولي '+h+' سم ووزني '+w+' كجم')+'">أكدي المقاس على واتساب</a></div>';
+  });
+})();
+</script>
+
+<style>
+/* ---- 3D interaction ---- */
+section{--lx:50%;--ly:50%}
+.media,.content{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.glow{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(circle at var(--lx) var(--ly), rgba(255,238,210,.16), rgba(255,238,210,0) 58%)}
+.stage{position:relative;width:100%;aspect-ratio:3/4;perspective:1100px;perspective-origin:50% 45%;
+  touch-action:none;cursor:grab;user-select:none;border-radius:8px;overflow:hidden;background:#0f0809}
+.stage.grabbing{cursor:grabbing}
+.stack{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.lay{position:absolute;inset:0;transform-style:preserve-3d}
+.lay img{width:100%;height:100%;object-fit:cover;display:block;border-radius:6px}
+.lay.shadow img{filter:blur(22px) brightness(.42) saturate(.8);transform:translateZ(-70px) scale(1.04)}
+.lay.base img{transform:translateZ(0)}
+.lay.vig{transform:translateZ(30px);border-radius:6px;
+  background:radial-gradient(70% 60% at 50% 45%, rgba(255,255,255,0) 40%, rgba(0,0,0,.34) 100%)}
+.lay.gloss{background:linear-gradient(105deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 42%, rgba(0,0,0,.16) 100%);
+  transform:translateZ(60px);border-radius:6px;mix-blend-mode:soft-light}
+.stagetip{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:11px;color:#d8cfc2;
+  letter-spacing:.1em;z-index:4;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.gyrobtn{display:none;margin-top:10px;padding:12px 18px;border:1px solid rgba(244,239,230,.3);background:none;
+  color:var(--ivory);font-family:Cairo,sans-serif;font-size:13px;border-radius:4px;width:100%}
+@media(max-width:720px){.gyrobtn{display:block}.stagetip{font-size:10px}}
+</style>
+
+<script>
+(function(){
+  // ---------- section tilt + layered parallax + moving light ----------
+  var secs=[].slice.call(document.querySelectorAll('section'));
+  secs.forEach(function(sec){
+    var media=sec.querySelector('.media'), content=sec.querySelector('.content');
+    if(!sec.querySelector('.glow')){
+      var g=document.createElement('div'); g.className='glow'; sec.appendChild(g);
+    }
+    var raf=null, tx=0, ty=0, cx=0, cy=0;
+    function loop(){
+      cx+=(tx-cx)*0.14; cy+=(ty-cy)*0.14;
+      if(media) media.style.transform='perspective(1400px) rotateY('+(cx*7).toFixed(2)+'deg) rotateX('+(-cy*5).toFixed(2)+
+        'deg) translate3d('+(cx*-16).toFixed(1)+'px,'+(cy*-10).toFixed(1)+'px,0) scale(1.05)';
+      if(content) content.style.transform='translate3d('+(cx*9).toFixed(1)+'px,'+(cy*7).toFixed(1)+'px,0)';
+      if(Math.abs(tx-cx)>0.001||Math.abs(ty-cy)>0.001){ raf=requestAnimationFrame(loop); } else { raf=null; }
+    }
+    function kick(){ if(!raf) raf=requestAnimationFrame(loop); }
+    sec.addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch') return;
+      var r=sec.getBoundingClientRect();
+      tx=(e.clientX-r.left)/r.width-0.5; ty=(e.clientY-r.top)/r.height-0.5;
+      sec.style.setProperty('--lx',(50+tx*70).toFixed(1)+'%');
+      sec.style.setProperty('--ly',(50+ty*70).toFixed(1)+'%');
+      kick();
+    },{passive:true});
+    sec.addEventListener('pointerleave',function(){ tx=0; ty=0;
+      sec.style.setProperty('--lx','50%'); sec.style.setProperty('--ly','50%'); kick(); });
+  });
+
+  // ---------- drag-to-rotate 3D stack ----------
+  window.__initStack=function(stage){
+    if(!stage || stage._init) return; stage._init=1;
+    var stack=stage.querySelector('.stack');
+    var rx=0, ry=0, vx=0, vy=0, dragging=false, lx=0, ly=0, hovering=false, gyro=false;
+    function apply(){
+      stack.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) translateZ(0)';
+      var s=stage.querySelector('.lay.shadow img');
+      if(s) s.style.transform='translateZ(-70px) scale(1.04) translate('+(-ry*0.6).toFixed(1)+'px,'+(rx*0.6).toFixed(1)+'px)';
+    }
+    function tick(){
+      if(!dragging){
+        if(Math.abs(vx)>0.02||Math.abs(vy)>0.02){
+          ry+=vx; rx+=vy; vx*=0.94; vy*=0.94;
+          ry=Math.max(-52,Math.min(52,ry)); rx=Math.max(-34,Math.min(34,rx));
+          apply();
+        } else if(!hovering && !gyro){
+          ry+=(0-ry)*0.06; rx+=(0-rx)*0.06; apply();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    stage.addEventListener('pointerdown',function(e){
+      dragging=true; stage.classList.add('grabbing'); lx=e.clientX; ly=e.clientY;
+      stage.setPointerCapture&&stage.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    stage.addEventListener('pointermove',function(e){
+      if(dragging){
+        var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY;
+        ry=Math.max(-52,Math.min(52,ry+dx*0.55)); rx=Math.max(-34,Math.min(34,rx-dy*0.4));
+        vx=dx*0.18; vy=-dy*0.12; apply();
+      } else if(e.pointerType!=='touch'){
+        hovering=true;
+        var r=stage.getBoundingClientRect();
+        ry=((e.clientX-r.left)/r.width-0.5)*30; rx=-((e.clientY-r.top)/r.height-0.5)*20; apply();
+      }
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+      stage.addEventListener(ev,function(){ dragging=false; hovering=false; stage.classList.remove('grabbing'); });
+    });
+    window.addEventListener('devicemotion',function(){});
+    window.addEventListener('deviceorientation',function(e){
+      if(e.gamma==null||!gyro) return;
+      ry=Math.max(-50,Math.min(50,e.gamma*1.4)); rx=Math.max(-30,Math.min(30,(e.beta-40)*0.8)); apply();
+    });
+    var gb=stage.parentNode.querySelector('.gyrobtn');
+    if(gb) gb.addEventListener('click',function(){
+      if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){
+        DeviceOrientationEvent.requestPermission().then(function(p){ if(p==='granted'){ gyro=true; gb.textContent='حركة الموبايل شغالة'; } });
+      } else { gyro=true; gb.textContent='حركة الموبايل شغالة'; }
+    });
+  };
+  document.querySelectorAll('.stage').forEach(window.__initStack);
 })();
 </script>
 </body>
